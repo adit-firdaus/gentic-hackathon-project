@@ -1,0 +1,5 @@
+- [x] Dependencies are installed successfully.
+- [x] tRPC server router is defined and exports the app router type.
+- [x] API route handles tRPC requests at `/api/trpc/*`.
+- [x] Root route wraps the application with `QueryClientProvider` and `trpc.Provider`.
+- [x] A test query successfully fetches data from the tRPC server and displays it in a component.

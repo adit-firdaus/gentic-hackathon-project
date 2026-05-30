@@ -103,3 +103,45 @@ skills:
   - when: "Programmatic route tree building as an alternative to filesystem conventions: rootRoute, index, route, layout, physical, defineVirtualSubtreeConfig. Use with TanStack Router plugin's virtualRouteConfig option."
     use: "@tanstack/virtual-file-routes#virtual-file-routes"
 <!-- intent-skills:end -->
+
+## OS Program Design Guidelines (Fluent UI)
+
+When creating new OS programs (apps) in this workspace, follow these Fluent UI and layout guidelines to maintain consistency:
+
+### 1. Theming and Wrapper
+Always wrap the application component in `<FluentProvider>` using `webLightTheme` (default) or `webDarkTheme`.
+```tsx
+import { FluentProvider, webLightTheme } from '@fluentui/react-components';
+
+export function MyApp({ instanceId, data }) {
+  return (
+    <FluentProvider theme={webLightTheme} style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+      {/* App content here */}
+    </FluentProvider>
+  );
+}
+```
+
+### 2. Layout Structure
+Apps should occupy the full height of the OS window. Use flexbox with `flexDirection: 'column'` on the root provider.
+*   **Toolbar (Top):** Used for standard menus (File, Edit, View, etc.) or app actions.
+*   **Content Area:** The main working area should have `flex: 1` and `overflow: 'auto'` to handle scrolling independently of the toolbar.
+
+### 3. Toolbar Styling
+Use Fluent UI's `<Toolbar>` and `<ToolbarButton>` with these specific overrides to match the OS aesthetic:
+```tsx
+import { Toolbar, ToolbarButton } from '@fluentui/react-components';
+
+<Toolbar size="small" style={{ padding: '0px 4px', borderBottom: '1px solid #e5e5e5', background: '#f5f6f7', minHeight: '28px' }}>
+  <ToolbarButton appearance="subtle" style={{ minWidth: 'auto', padding: '2px 8px', height: '22px', fontSize: '12px' }}>File</ToolbarButton>
+  <ToolbarButton appearance="subtle" style={{ minWidth: 'auto', padding: '2px 8px', height: '22px', fontSize: '12px' }}>Help</ToolbarButton>
+</Toolbar>
+```
+
+### 4. Content and Components
+*   Use Fluent UI components (`Button`, `Input`, `TabList`, `Card`, etc.) for form controls and layout inside the content area.
+*   Keep paddings consistent (e.g., `padding: '16px'` for main content wrappers).
+*   For text and headings, consider using `<Text>` or standard HTML tags with proper Fluent typography tokens.
+
+### 5. App Registration
+Every program must have a manifest exporting `AppManifest` containing `id`, `name`, `icon` (from `icons.tsx`), and `component`. It must be registered in `src/programs/index.ts`.

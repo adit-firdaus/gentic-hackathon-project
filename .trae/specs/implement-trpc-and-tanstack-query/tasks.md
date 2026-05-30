@@ -1,0 +1,15 @@
+# Tasks
+- [x] Task 1: Install dependencies
+  - [x] Install `@trpc/server`, `@trpc/client`, `@trpc/react-query`, `@tanstack/react-query`, `zod`, and `@tanstack/react-query-devtools`.
+- [x] Task 2: Setup tRPC server
+  - [x] Create `src/server/trpc.ts` with basic tRPC initialization.
+  - [x] Create `src/server/routers/_app.ts` with a sample `hello` query.
+- [x] Task 3: Create API Route for tRPC
+  - [x] Create `src/routes/api/trpc/$.ts` to handle tRPC requests using `fetchRequestHandler`.
+- [x] Task 4: Setup tRPC client and React Query Provider
+  - [x] Create `src/lib/trpc.ts` with the tRPC React client setup.
+  - [x] Create `src/lib/queryClient.ts` to instantiate the `QueryClient`.
+  - [x] Update `src/router.tsx` to include `queryClient` in the router context.
+  - [x] Update `src/routes/__root.tsx` to wrap the app with `trpc.Provider` and `QueryClientProvider`.
+- [x] Task 5: Verify integration
+  - [x] Add a test query to an existing page (e.g., `src/routes/index.tsx`) to verify data is successfully fetched and state is managed.

@@ -1,0 +1,15 @@
+# Tasks
+- [x] Task 1: Add Mobile Mode state atoms to `src/os/desktopState.ts`.
+  - [x] SubTask 1.1: Create `mobileModeAtom`, `toggleMobileModeAtom`, and `ensureMobileMaximizedAtom`.
+- [x] Task 2: Refactor `src/components/os/Desktop.tsx` for Mobile Mode.
+  - [x] SubTask 2.1: Add mobile state hooks and window resize/touch detection.
+  - [x] SubTask 2.2: Implement auto-maximize logic for mobile.
+  - [x] SubTask 2.3: Update conditional rendering for desktop icons, Start menu (tiles), and taskbar (bottom nav).
+  - [x] SubTask 2.4: Update `DraggableWindow` to force maximize and disable dragging in mobile mode.
+- [x] Task 3: Add mobile CSS styles to `src/components/os/os.css`.
+  - [x] SubTask 3.1: Add `.mobile-mode` and `@media (max-width: 768px)` rules.
+- [x] Task 4: Add manual toggle in `src/programs/settings/SettingsApp.tsx`.
+  - [x] SubTask 4.1: Add toggle UI in Personalization section.
+- [x] Task 5: Polish apps and icons for mobile.
+  - [x] SubTask 5.1: Update padding/sizing in PicturesApp, DocumentsApp, ExplorerApp.
+  - [x] SubTask 5.2: Increase default sizes in `icons.tsx`.

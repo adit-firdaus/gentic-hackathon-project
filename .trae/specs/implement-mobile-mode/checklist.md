@@ -1,0 +1,6 @@
+- [x] State atoms (`mobileModeAtom`, `toggleMobileModeAtom`, `ensureMobileMaximizedAtom`) are implemented in `src/os/desktopState.ts`.
+- [x] `Desktop.tsx` conditionally renders the mobile layout (bottom nav, full-screen Start tiles, no desktop icons) when mobile mode is active.
+- [x] Windows automatically maximize when opening or when mobile mode is enabled.
+- [x] CSS for mobile mode is correctly added to `os.css`.
+- [x] Mobile mode can be toggled manually from `SettingsApp.tsx`.
+- [x] Apps and icons display with touch-friendly sizes in mobile mode.
